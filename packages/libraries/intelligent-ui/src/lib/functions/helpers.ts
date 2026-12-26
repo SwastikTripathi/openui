@@ -72,9 +72,9 @@ export function aggregate(rows: unknown[], field: string | undefined, how: Agg):
     case "avg":
       return values.reduce((a, b) => a + b, 0) / values.length;
     case "min":
-      return Math.min(...values);
+      return values.reduce((a, b) => Math.min(a, b));
     case "max":
-      return Math.max(...values);
+      return values.reduce((a, b) => Math.max(a, b));
   }
 }
 
